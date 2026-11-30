@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F2EFE7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="不止划线">
+<script src="/appearance-boot.js"></script>
+
+  <meta name="description" content="不止划线 BuzhiNote：本地优先的阅读划线管理与智能回顾工具。">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/buzhinote-192.png">
+  <link rel="icon" type="image/png" href="/icons/buzhinote-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>不止划线 · BuzhiNote</title>
+</head>
+<body>
+  <div id="shell" class="shell">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand"><img class="brand-symbol brand-icon" src="/icons/buzhinote-logo.svg" alt="" width="48" height="48"><div><strong>不止划线</strong><small>BUZHINOTE</small></div></div>
+      <p class="sidebar-eyebrow">你的私人阅读空间</p>
+      <nav class="nav-list" id="desktop-nav">
+        <button data-tab="today" class="nav-item active"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 20.5 12 12 20.5 3.5 12 12 3.5Z"/><path d="M12 7v10M7 12h10"/></svg></span><span>今日回顾</span></button>
+        <button data-tab="books" class="nav-item"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.7-.5 5.4-.5 8 1.1 2.6-1.6 5.3-1.6 8-1.1v13c-2.9-.5-5.4-.3-8 1.2-2.6-1.5-5.1-1.7-8-1.2z"/><path d="M12 6.6v13"/></svg></span><span>我的书架</span></button>
+        <button data-tab="insights" class="nav-item"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V12M10 20V5M16 20v-9M22 20V3M3 21h20"/></svg></span><span>我的沉淀</span></button>
+        <button data-tab="topics" class="nav-item"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a11.2 11.2 0 0 1 0 15M12 4.5a11.2 11.2 0 0 0 0 15M4.5 12h15"/></svg></span><span>主题漫游</span></button>
+        <button data-tab="settings" class="nav-item"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1 1 0 0 0 .2 1.1l.1.1a2 2 0 0 1 0 2.8l-.6.6a2 2 0 0 1-2.8 0l-.1-.1a1 1 0 0 0-1.1-.2 1 1 0 0 0-.6.9V20a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-.2a1 1 0 0 0-.6-.9 1 1 0 0 0-1.1.2l-.1.1a2 2 0 0 1-2.8 0l-.6-.6a2 2 0 0 1 0-2.8l.1-.1a1 1 0 0 0 .2-1.1 1 1 0 0 0-.9-.6H4a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h.2a1 1 0 0 0 .9-.6 1 1 0 0 0-.2-1.1l-.1-.1a2 2 0 0 1 0-2.8l.6-.6a2 2 0 0 1 2.8 0l.1.1a1 1 0 0 0 1.1.2 1 1 0 0 0 .6-.9V4a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v.2a1 1 0 0 0 .6.9 1 1 0 0 0 1.1-.2l.1-.1a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8l-.1.1a1 1 0 0 0-.2 1.1 1 1 0 0 0 .9.6h.2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-.2a1 1 0 0 0-.9.6z"/></svg></span><span>设置与同步</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-quote">“好的文字，值得在不同的日子里再次遇见。”</div>
+        <div class="side-footer">BuzhiNote · 划线不是阅读的终点</div>
+      </div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar"><div class="topbar-right"><span id="connection-status" class="connection-status">本地模式</span><button id="header-sync" class="icon-button sync-top" title="同步微信读书" aria-label="同步微信读书">↻</button></div></header>
+      <main id="content" tabindex="-1"></main>
+    </div>
+  </div>
+  <nav class="bottom-nav" aria-label="手机导航">
+    <button data-tab="today" class="bottom-item active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-7v-7h-4v7H3z"/></svg><span>今日</span></button>
+    <button data-tab="books" class="bottom-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2.7-2-5.4-2-9-1.5v15c3.8-.4 6.7-.3 9 1.5 2.3-1.8 5.2-1.9 9-1.5v-15c-3.6-.5-6.3-.5-9 1.5zM12 6.5v15"/></svg><span>书架</span></button>
+    <button data-tab="insights" class="bottom-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12M10 20V5M16 20v-9M22 20V3M3 21h20"/></svg><span>沉淀</span></button>
+    <button data-tab="settings" class="bottom-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M9.5 2.5h5l.7 2.6 2 .9 2.4-1.1 3 3-1.2 2.4.9 2 .2 0-.2 2.5-2.6.7-.9 2 1.1 2.4-3 3-2.4-1.2-2 .9-.7 2.6h-5l-.7-2.6-2-.9-2.4 1.2-3-3 1.2-2.4-.9-2-2.6-.7v-5l2.6-.7.9-2-1.2-2.4 3-3 2.4 1.1 2-.9z" transform="translate(1.8 1.8) scale(.85)"/></svg><span>设置</span></button>
+  </nav>
+  <button id="book-scroll-top" class="book-scroll-top" data-action="book-scroll-top" type="button" aria-label="返回本书划线顶部" title="返回顶部" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+    <span>顶部</span>
+  </button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <div id="update-banner" hidden aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

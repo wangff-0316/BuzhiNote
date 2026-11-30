@@ -1,0 +1,16 @@
+{
+  "name": "buzhinote",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "不止划线：微信读书划线智能间隔回顾 PWA",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.36.0"
+  },
+  "license": "MIT"
+}

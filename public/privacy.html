@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隐私说明 · BuzhiNote</title><link rel="icon" href="/icons/buzhinote-192.png"><link rel="stylesheet" href="/docs.css"></head>
+<body><main><a href="/">← 返回不止划线</a><header><img src="/icons/buzhinote-logo.svg" width="56" height="56" alt=""><h1>隐私说明</h1></header>
+<p>V1.0.0 源码随附说明 · 更新于 2026-11-30。以下说明不代表公共服务已获授权。</p>
+<h2>本地数据</h2><p>书籍、划线、随想、重要程度、收藏、标签、回顾记录及设置保存在当前浏览器的 IndexedDB。没有不止划线账户或自动云同步。API Key 根据记住选项保存在会话或本地存储，未加密；请勿在共享设备长期保存。</p>
+<h2>同步与网络请求</h2><p>同步时，自己的 Key 和必要查询参数经 HTTPS 发送到本站后端，再转发至微信读书。后端能够处理密钥和返回的个人阅读数据。项目代码没有服务端用户数据库，也不主动记录密钥和阅读正文，但托管平台可能产生访问和诊断日志。限流方案使用连接 IP 与 Key 的摘要，不是匿名化；新部署默认关闭代理，明确配置后才可启用。书籍封面可能向外部 HTTPS 图源请求，图源可获得网络连接信息及图片地址。</p>
+<h2>备份与删除</h2><p>正常完整 JSON 导出不主动包含保存的 Key，但可能包含私人阅读内容；备份未加密，SHA-256 用于检查意外损坏，不是数字签名。清空本机阅读数据不会清除 API Key，请另选「清除 Key」。这两项操作不会撤销微信读书授权，也不会删除其他设备、已导出文件或第三方日志中的副本。更换网址或设备前请导出并验证备份。</p>
+<h2>第三方服务与发布状态</h2><p>本项目不是微信读书官方产品。请仅使用自己的 Key，并遵守<a href="https://cdn.weread.qq.com/app/weread_user_agreement_ios.html" rel="noopener noreferrer">微信读书用户协议</a>和<a href="https://weread.qq.com/policy" rel="noopener noreferrer">隐私政策</a>。公开服务的接口授权尚待确认，尤其是面向公众的托管代理。实际部署者的联系方式、日志字段、保留期限、处理地区及用户权利渠道须在公开服务前确认并告知。</p>
+</main></body></html>

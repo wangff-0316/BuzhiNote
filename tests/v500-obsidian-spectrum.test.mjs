@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {normalizeReadingSettings,resolveReadingFont,THEME_FONT_DEFAULTS,READING_THEMES} from '../public/reading.js';
+const read=p=>readFile(new URL('../public/'+p,import.meta.url),'utf8');
+test('spectrum replaces manuscript while maintaining pure black chrome and semantic colors',async()=>{
+ const [css,app,boot,sw,version]=await Promise.all(['styles.css','app.js','appearance-boot.js','sw.js','version.json'].map(read));
+ const patch=css.slice(css.lastIndexOf('/* V5.0.0'),css.lastIndexOf('/* V5.2.0'));
+ assert.match(patch,/--bg:#000000;--paper:#141416/);
+ assert.match(patch,/--ios-top-surface:#000000/);
+ for(const [grade,color] of [['low','#B0B0BA'],['normal','var(--spectrum-blue)'],['high','var(--spectrum-orange)'],['core','var(--spectrum-purple)']])assert.ok(patch.includes('.importance-choice[data-value="'+grade+'"]{--grade:'+color));
+ assert.doesNotMatch(patch,/\.round-action\.favorited/);
+ assert.match(patch,/\.review-complete-icon\{[^\n]*var\(--spectrum-green\)/);
+ assert.match(patch,/--spectrum-frost:blur\(24px\)/);
+ assert.match(patch,/prefers-reduced-motion:reduce/);
+ assert.match(patch,/prefers-reduced-transparency:reduce/);
+ assert.match(patch,/\.review-complete-finished\{display:grid/);
+ assert.match(patch,/\.stats-row > \.stat-card:first-child\{grid-column:1\/-1\}/);
+ assert.match(app,/class="spectrum-count">\$\{count\}/);
+ assert.match(app,/黑曜光谱/);
+ assert.doesNotMatch(app,/夜读手稿/);
+ assert.doesNotMatch(css,/--night-grain:|--night-panel:/);
+ assert.doesNotMatch(patch,/position:fixed|z-index:|overflow-y:|#ios-status-shield|scroll-behavior:|mask-image:/);
+ for(const source of [app,boot])assert.ok(source.includes("dark:'#000000'"));
+ assert.match(sw,/shiguang-static-v1\.0\.0/);assert.equal(JSON.parse(version).version,'1.0.0');
+});
+test('theme identity, independent font preferences, reading size and contrast survive replacement',()=>{
+ assert.deepEqual(READING_THEMES,['paper','glass','dark']);
+ assert.equal(THEME_FONT_DEFAULTS.dark,'sans');
+ assert.equal(resolveReadingFont(normalizeReadingSettings({theme:'dark'}),false),'sans');
+ const old=normalizeReadingSettings({theme:'glass',appearanceMode:'dark',themeFonts:{paper:'source-serif',glass:'source-sans',dark:'wenkai'},fontSize:26,lineHeight:1.9});
+ assert.equal(resolveReadingFont(old,false),'wenkai');
+ assert.equal(old.themeFonts.paper,'source-serif');assert.equal(old.themeFonts.glass,'source-sans');
+ assert.equal(old.fontSize,26);assert.equal(old.lineHeight,1.9);
+ const luminance=hex=>{const c=hex.match(/.{2}/g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+ const ratio=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+ for(const [a,b] of [['F5F5F7','141416'],['A1A1AA','1C1C1E'],['68B6FF','132433'],['F5C66E','302515'],['B5A2FF','292039'],['B0B0BA','242428'],['FF779F','38202A'],['65D89A','142A20']])assert.ok(ratio(a,b)>=4.5,a+' contrast');
+});

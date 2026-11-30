@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {advanceReview,addLocalDays,intervalForImportance,planReviewDay,rescheduleImportance} from '../public/review.js';
+import {fakeIndexedDB} from './helpers/fake-idb.mjs';
+const h=(id,importance='normal',bookId='b')=>({id,importance,bookId,text:'文字',type:'highlight'});
+test('long lapse holds stage but records reading; next timely review grows from stage not count',()=>{
+ const prev={id:'a',stage:3,reviewCount:3,lastReadDay:'2026-11-01',nextDueDay:'2026-11-08',intervalDays:7};
+ const late=advanceReview(prev,'2026-11-20',1);
+ assert.equal(late.stage,3);assert.equal(late.reviewCount,4);assert.equal(late.intervalDays,7);
+ const next=advanceReview(late,late.nextDueDay,2);
+ assert.equal(next.stage,4);assert.equal(next.reviewCount,5);assert.equal(next.intervalDays,14);
+ const onTime=advanceReview(prev,'2026-11-09');assert.equal(onTime.stage,4);
+});
+test('importance changes reschedule from actual reading without accumulating rounding or hiding due tasks',()=>{
+ const prev={id:'a',stage:5,reviewCount:5,lastReadDay:'2026-11-01',nextDueDay:'2026-12-01',intervalDays:30};
+ const high=rescheduleImportance(prev,h('a'),h('a','high'),'2026-11-10');
+ assert.equal(high.nextDueDay,'2026-11-22');assert.equal(high.intervalDays,21);
+ const core=rescheduleImportance(high,h('a','high'),h('a','core'),'2026-11-10');
+ assert.equal(core.nextDueDay,'2026-11-16');
+ const normal=rescheduleImportance(core,h('a','core'),h('a'),'2026-11-10');
+ assert.equal(normal.nextDueDay,prev.nextDueDay);assert.equal(normal.reviewCount,5);
+ assert.equal(rescheduleImportance(prev,h('a'),h('a','low'),'2026-12-02').nextDueDay,prev.nextDueDay);
+ assert.equal(rescheduleImportance(prev,h('a'),h('a','core'),'2026-11-20').nextDueDay,'2026-11-20');
+});
+test('tomorrow capacity throttles new items and important new items win before book spreading',()=>{
+ const day='2026-11-22';
+ const items=[h('a','core','one'),h('b','core','one'),h('c','low','two')];
+ assert.deepEqual(new Set(planReviewDay(items,[],day,{maxDaily:2,newDaily:2}).daily.ids),new Set(['a','b']));
+ const old=Array.from({length:4},(_,i)=>h('old'+i));
+ const states=old.map(x=>({id:x.id,stage:2,reviewCount:2,nextDueDay:addLocalDays(day,1),status:'active'}));
+ const plan=planReviewDay([...items,...old],states,day,{maxDaily:5,newDaily:3});
+ assert.equal(plan.newCount,1);
+ assert.equal(plan.daily.ids.length,1);
+ const full=planReviewDay([...items,...old],states,day,{maxDaily:4,newDaily:3});
+ assert.equal(full.newCount,0);
+});
+test('relative lateness matters but absolute backlog still wins',()=>{
+ const day='2026-11-22',items=[h('short'),h('long'),h('ancient','low')];
+ const states=[{id:'short',nextDueDay:'2026-11-20',intervalDays:1},{id:'long',nextDueDay:'2026-11-20',intervalDays:60},{id:'ancient',nextDueDay:'2026-10-01',intervalDays:60}];
+ assert.deepEqual(planReviewDay(items,states,day,{maxDaily:3,newDaily:0}).daily.ids,['ancient','short','long']);
+});
+test('database persists changed due dates without extra logs and keeps undo snapshot',async()=>{
+ globalThis.indexedDB=fakeIndexedDB();
+ const db=await import('../public/db.js');
+ await db.put('highlights',h('a'));
+ const original={id:'a',status:'active',stage:4,reviewCount:4,intervalDays:14,lastReadDay:'2026-11-01',nextDueDay:'2026-11-15'};
+ await db.put('reviewStates',original);
+ const updated=await db.setHighlightImportance('a','core','2026-11-05');
+ assert.equal(updated.reviewState.nextDueDay,'2026-11-08');
+ assert.equal((await db.getAll('reviewLogs')).length,0);
+ const day='2026-11-08';
+ await db.put('daily',{id:day,version:2,ids:['a'],readIds:[],newIds:[]});
+ const completed=await db.completeReview(day,'a',1);
+ assert.equal(completed.reviewState.intervalDays,15);
+ assert.equal(completed.reviewState.baseIntervalDays,30);
+ assert.equal((await db.getAll('reviewLogs')).length,1);
+ const undone=await db.undoReview(day,'a');
+ assert.deepEqual(undone.reviewState,updated.reviewState);
+ delete globalThis.indexedDB;
+});
