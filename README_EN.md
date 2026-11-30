@@ -1,36 +1,88 @@
-<p align="center"><img src="public/icons/buzhinote-logo.svg" width="92" alt="BuzhiNote logo"></p>
+<p align="center"><img src="public/icons/buzhinote-logo.svg" width="88" alt="BuzhiNote logo"></p>
 
-# BuzhiNote · 不止划线
+<h1 align="center">BuzhiNote · 不止划线</h1>
 
-**More than just highlights.**
+<p align="center"><strong>More than just highlights.</strong></p>
+<p align="center">划线不是阅读的终点。</p>
 
-A local-first reading highlights manager and adaptive review PWA. Revisit meaningful excerpts, organize ideas and preserve your reflections.
+<p align="center">
+  <a href="https://github.com/wangff-0316/BuzhiNote/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-B15136"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-827B71"></a>
+  <a href="#getting-started"><img alt="Progressive Web App" src="https://img.shields.io/badge/PWA-Offline%20ready-827B71"></a>
+</p>
 
-[Official website](https://buzhinote.cn/) · [简体中文](README.md) · [Usage](docs/USAGE.md) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
+<p align="center">
+  <a href="https://buzhinote.cn/"><strong>Try online</strong></a> ·
+  <a href="README.md">简体中文</a> ·
+  <a href="docs/USAGE.md">Usage</a> ·
+  <a href="https://github.com/wangff-0316/BuzhiNote/releases">Releases</a>
+</p>
 
-## Try online
+## Why BuzhiNote?
 
-**[buzhinote.cn](https://buzhinote.cn/)**
+Highlights often fade from view as we move on to the next book. What matters is not just saving a passage, but returning to it when it can offer a new perspective.
 
-Open the website on a phone, tablet or desktop. No installation, account or source download is required. Use fictional samples on an empty library, and return to the welcome screen by removing only sample data.
+BuzhiNote is a local-first highlights manager and adaptive review tool. Bring meaningful excerpts back into view, organize ideas, and preserve your reflections at your own pace.
 
-Source version: **V1.0.0**. The live deployment version is reported at [version.json](https://buzhinote.cn/version.json); a source version alone does not establish that deployment or public distribution is complete.
+## Product showcase
+
+<p align="center">
+  <a href="docs/images/01-welcome.jpg"><img src="docs/images/01-welcome.jpg" alt="Welcome: More than just highlights" width="46%"></a>
+  <a href="docs/images/02-review.jpg"><img src="docs/images/02-review.jpg" alt="Daily review: Revisit what matters" width="46%"></a>
+</p>
+
+<p align="center">
+  <a href="docs/images/03-highlights.jpg"><img src="docs/images/03-highlights.jpg" alt="All highlights: Rediscover marked passages" width="46%"></a>
+  <a href="docs/images/04-bookshelf.jpg"><img src="docs/images/04-bookshelf.jpg" alt="Bookshelf: Return to your books" width="46%"></a>
+</p>
+
+<p align="center">
+  <a href="docs/images/05-insights.jpg"><img src="docs/images/05-insights.jpg" alt="Insights: See the shape of your reading" width="46%"></a>
+  <a href="docs/images/06-themes.jpg"><img src="docs/images/06-themes.jpg" alt="Themes: Read in the style you love" width="46%"></a>
+</p>
+
+> Promotional artwork reflects V1.0.0 features and fictional sample content. Device frames, status bars and some interface details are illustrative and AI-assisted, not physical-device screenshots. See the [website](https://buzhinote.cn/) for the actual experience.
 
 ## Features
 
-- WeRead highlights, thoughts and reading statistics through an explicitly enabled, authorized deployment using your own API key.
-- Adaptive scheduled reviews, configurable daily limits, importance levels and stop-review controls.
-- Library, chapter filters, free reading and random discovery.
-- Topic tags displayed on review cards, reflections and review history.
-- Three themes, adjustable typography, bundled fonts, PWA installation and cached offline reading.
-- Local JSON backup with integrity checks, restore and Markdown export. No account or automatic cloud sync.
+| Feature | Experience |
+| --- | --- |
+| Adaptive review | Configurable daily limits and new-item limits, importance levels, scheduled review intervals and stop-review controls. |
+| Free reading | All highlights, random discovery, bookshelf, chapter and importance filters; free reading does not change scheduled review counts. |
+| WeRead sync | Use your own API key to sync books, highlights, thoughts and reading statistics in a trusted, authorized deployment with the proxy explicitly enabled. |
+| Knowledge & reflection | Topic tags, reflections and review history for books and individual highlights. Review counts are not a measure of memory retention. |
+| Reading experience | Warm Paper, Glass and Obsidian Spectrum themes; eight bundled fonts and adjustable typography, spacing and reading density. |
+| Local-first data | JSON backup with integrity checks, restore, Markdown export, no account or automatic cloud sync, PWA installation and cached offline reading. |
 
-## Data and development
+## Getting started
 
-Reading data stays in the current browser. Back up before changing devices, browsers or origins. API keys are stored unencrypted locally or in session storage, and are processed by the backend when synchronizing. Clearing reading data does not clear the key. Existing database, backup and PWA identifiers remain compatible. Never commit personal data or credentials.
+**[buzhinote.cn](https://buzhinote.cn/)**
 
-See [deployment instructions](docs/DEPLOY.md) for local development and Cloudflare Workers hosting. Proxy forwarding is disabled by default; enable it only in an authorized and trusted deployment. The first connected installation caches approximately 23 MB of fonts, with system font fallback.
+1. Open the website on a phone, tablet or desktop. No account, installation or source download is required.
+2. Try the fictional samples on an empty library. Exiting the demo removes only sample content.
+3. On iPhone, use Safari's Share menu → Add to Home Screen. The first connected installation caches approximately 23 MB of fonts, with system font fallback.
+4. To sync WeRead, follow the [usage guide](docs/USAGE.md) in a trusted, authorized deployment with sync enabled.
 
-## License
+**Version:** [V1.0.0 release](https://github.com/wangff-0316/BuzhiNote/releases/tag/v1.0.0) · [Changelog](CHANGELOG.md) · [Live version](https://buzhinote.cn/version.json).
 
-Project-owned software uses [MIT](LICENSE); bundled fonts retain their respective SIL OFL licenses. See [font information](public/fonts/README.md) and [third-party notices](docs/THIRD-PARTY-NOTICES.md). BuzhiNote is independent of WeRead. Third-party services and content are not licensed under the application's MIT license.
+## Privacy and data
+
+Reading data stays in the current browser. Back up and verify your JSON file before changing devices, browsers or origins. Existing database, backup and PWA identifiers remain compatible.
+
+API keys are stored unencrypted in local or session storage and processed by the backend during sync. Clearing reading data does not clear the key. Never publish personal data, backups or credentials. Authorization for the public proxy has not been independently confirmed. See [Privacy](PRIVACY.md) and [Security](SECURITY.md).
+
+## Development and deployment
+
+HTML, CSS and JavaScript on the frontend, IndexedDB for local data, and Cloudflare Workers on the backend. See the [deployment guide](docs/DEPLOY.md). Self-hosted proxy forwarding is disabled by default; verify authorization, privacy and rate limiting before enabling it.
+
+The original release archive and checksum manifest are available at the V1.0.0 tag through [Releases](https://github.com/wangff-0316/BuzhiNote/releases).
+
+## Open source and feedback
+
+Report issues or share ideas via [GitHub Issues](https://github.com/wangff-0316/BuzhiNote/issues). Please read [Contributing](CONTRIBUTING.md) and remove personal data from reports.
+
+Project-owned software uses [MIT](LICENSE). Bundled fonts retain their respective SIL OFL licenses; see [font information](public/fonts/README.md) and [third-party notices](docs/THIRD-PARTY-NOTICES.md). BuzhiNote is independent of WeRead. Third-party services, content, trademarks and artwork rights are not covered by the software MIT license. See the [terms](public/terms.html).
+
+---
+
+<p align="center">More than just highlights.</p>
