@@ -1,0 +1,16 @@
+node_modules/
+.wrangler/
+.DS_Store
+*.log
+.env
+.env.*
+
+# Never commit personal backups or local credentials
+.dev.vars
+.dev.vars.*
+backups/
+*.backup.json
+BuzhiNote-完整备份-*.json
+拾光-*-完整备份-*.json
+
+/release-source/
